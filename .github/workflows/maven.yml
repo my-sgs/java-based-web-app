@@ -1,4 +1,4 @@
-name: Java Maven CI
+name: Java Maven CI/CD
 
 on:
   push:
@@ -6,12 +6,10 @@ on:
       - main
 
 jobs:
-  build:
-
-    runs-on: ubuntu-latest
+  build-deploy:
+    runs-on: self-hosted
 
     steps:
-
       - name: Checkout Code
         uses: actions/checkout@v4
 
@@ -21,17 +19,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Cache Maven Dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.m2/repository
-          key: maven-${{ hashFiles('**/pom.xml') }}
-
       - name: Build Maven Project
         run: mvn clean package
 
-      - name: Upload WAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: war-file
-          path: target/*.war
+      - name: Deploy WAR to Tomcat
+        run: |
+          cp target/*.war /opt/tomcat/webapps/
+
+      - name: Verify Deployment
+        run: |
+          ls -l /opt/tomcat/webapps/
