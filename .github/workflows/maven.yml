@@ -33,17 +33,17 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build -t ${{ secrets.USERNAME }}/javabased-web-app:${{ github.run_number }} .
+          docker build -t ${{ secrets.USERNAME }}/javabased-web-app1:${{ github.run_number }} .
 
       - name: Push Docker Image
         run: |
-          docker push ${{ secrets.USERNAME }}/javabased-web-app:${{ github.run_number }}
+          docker push ${{ secrets.USERNAME }}/javabased-web-app1:${{ github.run_number }}
 
       - name: Tag Latest
         run: |
           docker tag \
-          ${{ secrets.USERNAME }}/javabased-web-app:${{ github.run_number }} \
-          ${{ secrets.USERNAME }}/javabased-web-app:latest
+          ${{ secrets.USERNAME }}/javabased-web-app1:${{ github.run_number }} \
+          ${{ secrets.USERNAME }}/javabased-web-app1:latest
 
           docker push \
-          ${{ secrets.USERNAME }}/javabased-web-app:latest
+          ${{ secrets.USERNAME }}/javabased-web-app1:latest
